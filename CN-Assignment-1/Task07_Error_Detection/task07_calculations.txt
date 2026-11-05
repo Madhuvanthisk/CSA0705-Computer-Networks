@@ -1,0 +1,167 @@
+TASK 7 – CALCULATIONS AND WORKING
+
+1. CRC CALCULATION
+
+Data = 1101011011
+Generator = 1011
+Generator degree = 3
+
+Append 3 zeros:
+
+1101011011 000
+
+Dividend = 1101011011000
+
+Modulo-2 division:
+
+1101011011000 ÷ 1011
+
+Remainder = 010
+
+CRC bits = 010
+
+Transmitted frame:
+
+1101011011 + 010
+
+= 1101011011010
+
+
+2. RECEIVED FRAME VERIFICATION
+
+Received frame = 1101011011101
+Generator = 1011
+
+Modulo-2 division:
+
+1101011011101 ÷ 1011
+
+Remainder = 111
+
+Since the remainder is non-zero, the received frame is rejected.
+
+
+3. BURST ERROR DETECTION
+
+Generator = 1011
+Degree = 3
+
+Maximum burst error length guaranteed to be detected = 3 bits.
+
+CRC-3 detects all burst errors of length 3 bits or less.
+
+
+4. TWO-DIMENSIONAL EVEN PARITY
+
+Original 4 × 4 data block:
+
+1  0  1  1
+0  1  0  1
+1  1  0  0
+0  0  1  0
+
+Row parity:
+
+R1 = 1
+R2 = 0
+R3 = 0
+R4 = 1
+
+Column parity:
+
+C1 = 0
+C2 = 0
+C3 = 0
+C4 = 0
+
+Final parity table:
+
+1  0  1  1 | 1
+0  1  0  1 | 0
+1  1  0  0 | 0
+0  0  1  0 | 1
+----------------
+0  0  0  0
+
+Undetected 4-bit error pattern:
+
+X  X
+X  X
+
+Two flipped bits in each affected row and column preserve even parity. Therefore, this rectangular four-bit error is not detected.
+
+
+5. INTERNET CHECKSUM
+
+Given 16-bit hexadecimal words:
+
+4500
+0073
+0000
+4000
+
+Addition:
+
+4500 + 0073 = 4573
+
+4573 + 0000 = 4573
+
+4573 + 4000 = 8573
+
+Binary representation:
+
+8573 = 1000 0101 0111 0011
+
+One's complement:
+
+0111 1010 1000 1100
+
+Hexadecimal checksum = 7A8C
+
+
+6. UNDETECTED CRC ERROR
+
+Generator = 1011
+
+Error pattern = 1011
+
+Division:
+
+1011 ÷ 1011
+
+Remainder = 000
+
+The error is undetected because the error polynomial is exactly divisible by the generator polynomial.
+
+
+7. EVEN PARITY VS CRC-3
+
+EVEN PARITY:
+
+Two-bit error pattern:
+1100
+
+Not detected because an even number of bits are flipped.
+
+Four-bit error pattern:
+11110000
+
+Not detected because an even number of bits are flipped.
+
+CRC-3 (Generator 1011):
+
+Two-bit error pattern:
+10000001
+
+Not detected because its polynomial is divisible by 1011.
+
+Four-bit error pattern:
+1011
+
+Not detected because it is the generator polynomial itself.
+
+COMPARISON:
+
+Even parity detects odd numbers of bit errors but misses even numbers of bit errors.
+
+CRC-3 detects all burst errors up to 3 bits and provides stronger error detection than simple even parity.

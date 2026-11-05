@@ -1,0 +1,146 @@
+TASK 6 – INTERPRET AN ETHERNET PORT REPORT
+==========================================
+
+1. GIVEN ETHERNET PORT REPORT
+
+Speed: 100 Mb/s
+Duplex: Half
+Auto-negotiation: Off
+Link detected: Yes
+RX Errors: 2381
+Late Collisions: 412
+CRC Errors: 1907
+
+2. ERROR ANALYSIS
+
+Late Collisions:
+Late collisions occur after the normal Ethernet collision window. They usually indicate a duplex mismatch, incorrect network configuration or physical-layer problems.
+
+CRC Errors:
+CRC (Cyclic Redundancy Check) errors occur when received Ethernet frames fail their frame-check sequence verification. Possible causes include damaged cables, faulty connectors, transmission corruption and duplex mismatches.
+
+Interpretation:
+The high number of late collisions and CRC errors suggests a possible duplex mismatch between the two ends of the Ethernet connection.
+
+3. CORRECTIVE CONFIGURATION
+
+Likely cause:
+The PC network interface is configured for 100 Mbps Half Duplex with auto-negotiation disabled, while the gigabit switch port is configured for auto-negotiation.
+
+This can result in a duplex mismatch. The PC may operate in half-duplex mode while the switch operates in full-duplex mode.
+
+Linux configuration:
+
+Command:
+sudo ethtool -s <interface> autoneg on
+
+Replace <interface> with the actual network interface name.
+
+Windows configuration:
+
+1. Open Device Manager.
+2. Expand Network Adapters.
+3. Right-click the network adapter and select Properties.
+4. Open the Advanced tab.
+5. Select Speed & Duplex.
+6. Choose Auto Negotiation.
+7. Apply the changes.
+
+The switch port should also use auto-negotiation.
+
+Alternatively, both ends can be manually configured to 100 Mbps Full Duplex, if supported.
+
+4. MAC ADDRESS ANALYSIS
+
+MAC Address 1: 01:00:5E:0A:01:02
+
+Type: Multicast MAC address.
+
+Reason:
+The least significant bit of the first octet is 1, indicating a group address.
+
+The address belongs to the IPv4 multicast MAC address range.
+
+It identifies a multicast group rather than a single network device.
+
+MAC Address 2: 3C:52:82:4E:11:07
+
+Type: Unicast MAC address.
+
+First three bytes: 3C:52:82
+
+These three bytes form the Organizationally Unique Identifier (OUI).
+
+The OUI identifies the organization assigned that address range by the IEEE. The remaining three bytes identify the network interface within that assigned range.
+
+The exact manufacturer is not identified here because the OUI has not been verified against the IEEE registry.
+
+5. JUMBO FRAME ANALYSIS
+
+Jumbo frames are Ethernet frames that carry a payload larger than the standard Ethernet MTU of 1500 bytes.
+
+A commonly used jumbo-frame MTU is approximately 9000 bytes.
+
+Advantages:
+- Reduces the number of frames required for large data transfers.
+- Reduces per-frame protocol overhead.
+- Can improve efficiency during large CCTV storage transfers.
+
+Requirements:
+- The CCTV storage server NIC must support jumbo frames.
+- All switches along the communication path must support jumbo frames.
+- Compatible MTU values must be configured on the server, NICs and switches.
+- Every device along the communication path must support the configured frame size.
+
+Limitation:
+Jumbo frames do not correct duplex mismatches, CRC errors or faulty cables.
+
+6. RING VS STAR TOPOLOGY
+
+RING TOPOLOGY:
+
+- Industrial switches are connected in a circular arrangement.
+- A cable cut can interrupt communication around the ring.
+- A fast ring recovery protocol can restore communication through an alternate path.
+- Recovery time depends on the protocol, switch configuration and network conditions.
+- The exact recovery time cannot be calculated from the given question because no ring recovery protocol or timing value is specified.
+
+STAR TOPOLOGY:
+
+- All devices connect to a central switch.
+- A cable cut normally disconnects only the device connected through that cable.
+- Other devices continue communicating through the central switch.
+- Recovery generally requires repairing the cable or restoring the affected link.
+- If the central switch fails, all devices connected through it may lose connectivity.
+
+COMPARISON:
+
+Ring:
+- Provides an alternate communication path when redundancy and fast recovery are configured.
+- Requires a ring recovery mechanism.
+- Recovery time depends on the selected protocol.
+
+Star:
+- Provides simple fault isolation.
+- A single access cable failure usually affects only one device.
+- Does not require ring recovery for an ordinary endpoint cable failure.
+- Central switch failure can affect the entire network.
+
+7. FINAL RECOMMENDATIONS
+
+1. Enable auto-negotiation on both ends or configure matching speed and duplex settings.
+2. Inspect the Ethernet cables and connectors.
+3. Monitor RX errors, late collisions and CRC errors after correction.
+4. Enable jumbo frames only when the complete network path supports compatible MTU values.
+5. Use a properly configured fast ring recovery protocol when ring redundancy is required.
+6. Use a suitable switched star topology where simple fault isolation is preferred.
+
+8. CONCLUSION
+
+The Ethernet port report indicates possible communication problems caused by a duplex mismatch or physical-layer faults.
+
+Correctly configuring speed and duplex settings, checking physical connections and monitoring error counters can improve Ethernet communication.
+
+Jumbo frames can improve efficiency for large data transfers when supported throughout the network. Ring and star topologies offer different approaches to redundancy and fault isolation.
+
+Therefore, proper Ethernet configuration and suitable network topology selection are essential for maintaining reliable industrial network communication.

@@ -1,0 +1,58 @@
+TASK 11 – DEFEND THE NETWORK DESIGN
+
+Objective:
+Recommend a reliable, scalable network design for the manufacturing plant using calculations from Tasks 1–10.
+
+1. RECOMMENDED NETWORK
+- Robot cells: Shielded Cat6A Ethernet
+- Office to shop floor (140 m): Multimode fibre
+- Shop floor to data centre (550 m): Single-mode fibre
+- Plant to head office (400 km): Fibre-based leased line
+- AGVs: Private 5G (URLLC)
+- CCTV: Wired Ethernet / Wi-Fi 6 where suitable
+- Low-power sensors: Zigbee / LoRaWAN
+- Backbone: 10 Gbps fibre
+- Use VLANs, QoS and full-duplex Ethernet.
+
+2. TRAFFIC CALCULATIONS (TASK 1)
+- Robot traffic: 32 Mbps
+- Sensor traffic: 0.24 Mbps
+- CCTV traffic: 96 Mbps
+- Office traffic: 30 Mbps
+- Total per line: 158.24 Mbps
+- Total for 8 lines: 1265.92 Mbps (1.26592 Gbps)
+- Recommended backbone: 10 Gbps
+
+3. ERROR CONTROL AND FLOW CONTROL
+- Ethernet FCS/CRC for error detection.
+- TCP retransmission where reliable delivery is required.
+- FEC for delay-sensitive communication where suitable.
+- QoS and traffic shaping for robot traffic.
+- Selective Repeat/window-based flow control for long-distance, high-bandwidth links.
+
+4. IMPORTANT TASK RESULTS
+- Task 3: Robot frame size = 70 bytes; overhead = 82.86%.
+- Task 5: Wi-Fi handover interruption = 5.85 seconds; private 5G = 60 ms.
+- Task 6: 2381 RX errors, 412 late collisions and 1907 CRC errors.
+- Task 7: CRC-3 generator = 1011.
+- Task 8: Hamming error correction.
+- Task 9: Minimum window size = 335 frames for the 400 km link.
+
+5. MAIN NETWORK RISKS
+- Congestion due to traffic exceeding 1 Gbps.
+- Wireless handover interruption affecting AGV commands with a 10 ms deadline.
+
+6. FIVE-PLANT SCALABILITY
+- Traffic per plant = 1.26592 Gbps.
+- Traffic for 5 plants = 6.3296 Gbps.
+- 10 Gbps backbone utilisation = 63.296%.
+
+7. PRIVATE 5G ALTERNATIVE
+- Use private 5G for mobile AGVs and suitable mobile devices.
+- Keep CCTV, data-centre connections and fixed industrial equipment on wired networks.
+- 600 sensors × 50 bytes/s = 240 kbps.
+- LoRaWAN gateway capacity = approximately 5 kbps.
+- All 600 sensors cannot fit at the stated data rate on one gateway.
+
+FINAL RECOMMENDATION:
+Use a hybrid network with a 10 Gbps fibre backbone, shielded Ethernet for industrial equipment, private 5G for AGVs, Wi-Fi 6 for suitable wireless devices, and Zigbee/LoRaWAN for suitable low-rate sensors.

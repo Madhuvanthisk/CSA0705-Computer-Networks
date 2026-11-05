@@ -1,0 +1,80 @@
+============================================================
+TASK 12 - NETWORK ADAPTATION ANALYSIS
+============================================================
+
+A. AGV TRAFFIC CALCULATION
+------------------------------------------------------------
+Original Plant Traffic: 1265.92 Mbps
+AGV Count: 50
+Command Size: 200 bytes
+Command Interval: 2 ms
+Commands per Second per AGV: 500
+Traffic per AGV: 0.80 Mbps
+Additional AGV Traffic: 40.00 Mbps
+Revised Continuous Traffic: 1305.92 Mbps
+Revised Motion-Triggered Traffic: 576.32 Mbps
+Original 1 Gbps Utilisation: 126.59%
+Revised 1 Gbps Utilisation: 130.59%
+Revised 10 Gbps Utilisation: 13.06%
+
+
+B. HANDOVER CALCULATIONS
+------------------------------------------------------------
+Route Distance: 1200 metres
+AGV Speed: 2 m/s
+Trip Duration: 600.00 seconds
+Command Deadline: 10 ms
+
+WI-FI 6
+Access Point Spacing: 30 metres
+Handovers per AGV: 39
+Handover Time: 150 ms
+Interruption per AGV: 5850 ms
+Deadline Exceeded: True
+
+PRIVATE 5G
+Cell Coverage: 300 metres
+Handovers per AGV: 3
+Handover Time: 20 ms
+Interruption per AGV: 60 ms
+Deadline Exceeded: True
+
+FLEET-WIDE TOTALS
+Wi-Fi Handover Events: 1950
+5G Handover Events: 150
+Wi-Fi Aggregate Interruption: 292.50 seconds
+5G Aggregate Interruption: 3.00 seconds
+
+
+C. ORIGINAL VS MODIFIED DESIGN
+------------------------------------------------------------
+Measurement                             Wi-Fi 6   Private 5G
+------------------------------------------------------------
+Handovers per AGV                            39            3
+Handover time (ms)                          150           20
+Total interruption (ms)                    5850           60
+10 ms deadline exceeded                    True         True
+
+Reduction in interruption with 5G: 98.97%
+
+
+D. EVIDENCE-BASED COMPARISON
+------------------------------------------------------------
+Original Plant Traffic: 1265.92 Mbps
+Additional AGV Traffic: 40.00 Mbps
+Revised Continuous Traffic: 1305.92 Mbps
+Revised Motion-Triggered Traffic: 576.32 Mbps
+
+Original 1 Gbps Utilisation: 126.59%
+Revised 1 Gbps Utilisation: 130.59%
+Revised 10 Gbps Utilisation: 13.06%
+
+Wi-Fi 6 Interruption per AGV: 5850 ms
+Private 5G Interruption per AGV: 60 ms
+Interruption Reduction: 98.97%
+
+Wi-Fi 6 Handover vs Deadline: 150 ms vs 10 ms
+Private 5G Handover vs Deadline: 20 ms vs 10 ms
+
+Wi-Fi 6 Meets 10 ms Handover Deadline: False
+Private 5G Meets 10 ms Handover Deadline: False
